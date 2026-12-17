@@ -1,0 +1,2 @@
+def mostrarEmpleado(elEmpleado):
+    print(f" · idEmpleado: {elEmpleado.idEmpleado} - Apellido: {elEmpleado.apellido} - Oficio: {elEmpleado.oficio} - Salario: {elEmpleado.salario} - idDepartamento: {elEmpleado.idDepartamento} ");
