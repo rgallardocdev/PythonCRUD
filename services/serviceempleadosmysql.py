@@ -60,19 +60,26 @@ class ServiceEmpleados:
         return listaEmpleados;
 
     def unEmpleadoporIdEmpleado(self, idEmpleado):
-        miEmpleado = Empleado();
-        miCursor = self.miConnection.cursor();
-        miSql = "select * from EMP where emp_no = %s";
-        miCursor.execute(miSql, (idEmpleado,));
-        miRow = miCursor.fetchone();
-        miEmpleado.idEmpleado = miRow[0];
-        miEmpleado.apellido = miRow[1];
-        miEmpleado.oficio = miRow[2];
-        miEmpleado.salario = miRow[5];
-        miEmpleado.idDepartamento = miRow[7];
-        miCursor.close();
-        return miEmpleado;
+        miCursor = self.miConnection.cursor()
+        miSql = "SELECT * FROM EMP WHERE emp_no = %s"
+        miCursor.execute(miSql, (idEmpleado,))
+        registro = miCursor.fetchone()
 
+        if registro:
+            columnas = [col[0].upper() for col in miCursor.description]
+            fila = dict(zip(columnas, registro))
+            miCursor.close()
+
+            miEmpleado = Empleado()
+            miEmpleado.idEmpleado = int(fila['EMP_NO'])
+            miEmpleado.apellido = fila['APELLIDO']
+            miEmpleado.oficio = fila['OFICIO']
+            miEmpleado.salario = fila['SALARIO']
+            miEmpleado.idDepartamento = fila['DEPT_NO']
+            return miEmpleado
+        miCursor.close();
+        return None
+    
     def TodosEmpleadosporIdDepartamento(self, idDepartamento):
         miCursor = self.miConnection.cursor();
         miSql = "Select * from EMP where dept_no = %s";
