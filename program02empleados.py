@@ -1,7 +1,6 @@
-from services.servicesempleados import ServiceEmpleados
+from services.serviceempleadosmysql import ServiceEmpleados
 from utils.mostrarEmpleado import mostrarEmpleado
 from datetime import datetime
-
 
 def dibujarEmpleados(_listadoEmpleados):
     for emp in _listadoEmpleados:

@@ -1,5 +1,5 @@
-from models.departamento import Departamento
 import pymysql
+from models.departamento import Departamento
 
 miConnection = pymysql.connect(host='localhost', port=3307, user='root', password='mysql', database='hospital');
 
